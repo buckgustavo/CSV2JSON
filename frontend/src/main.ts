@@ -6,7 +6,7 @@ import {
 
 
 const CONFIG = {
-  API_URL: 'a_tua',
+  API_URL: 'http://localhost:8080',
 };
 
 const getErrorMessage = (err: unknown): string => 
@@ -31,7 +31,7 @@ const DOM = {
     statusText: qs<HTMLElement>('#json-status-text'),
     statusIcon: qs<SVGElement>('#json-status-icon'),
     count: qs<HTMLElement>('#json-row-count'),
-    file: qs<HTMLInputElement>('#json-row-count'), 
+    file: qs<HTMLInputElement>('#json-file-path'),
   }
 };
 
