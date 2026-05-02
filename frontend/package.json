@@ -1,0 +1,17 @@
+{
+  "name": "csv-json-converter",
+  "version": "1.0.0",
+  "description": "CSV ↔ JSON converter — App Ideas Tier 1",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  },
+  "dependencies": {
+    "lucide-react": "^1.8.0"
+  }
+}

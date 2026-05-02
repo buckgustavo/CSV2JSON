@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV ↔ JSON Converter</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <svg class="header-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Logo">
+        <rect x="1" y="7" width="12" height="18" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+        <line x1="4" y1="12" x2="10" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="4" y1="16" x2="10" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="4" y1="20" x2="8" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M19 10l4 6-4 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M26 10l-4 6 4 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      <span class="header-title">CSV <span>↔</span> JSON</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" data-theme-toggle aria-label="Switch to dark mode"></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="panels">
+
+      <section class="panel" aria-labelledby="csv-panel-label">
+        <div class="panel-header">
+          <span class="panel-label" id="csv-panel-label">
+            <span class="panel-label-dot csv-dot"></span> CSV
+          </span>
+          <span class="panel-row-count" id="csv-row-count"></span>
+        </div>
+        <div class="panel-body">
+          <div class="file-row">
+            <div class="file-input-wrap">
+              <span class="file-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </span>
+              <input type="text" class="file-path-input" id="csv-file-path" placeholder="filename.csv" readonly>
+            </div>
+            <button class="btn btn-sm btn-secondary" id="csv-open-btn">Open</button>
+            <button class="btn btn-sm btn-secondary" id="csv-save-btn">Save</button>
+          </div>
+          <textarea class="code-textarea" id="csv-textarea"
+            placeholder="Paste CSV here…&#10;&#10;name,age,city&#10;Alice,30,São Paulo&#10;Bob,25,Campinas"
+            spellcheck="false"></textarea>
+          <div class="status-msg" id="csv-status" role="alert" aria-live="polite">
+            <span class="status-msg-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                id="csv-status-icon"></svg>
+            </span>
+            <span id="csv-status-text"></span>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" id="csv-to-json-btn">Convert to JSON →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="panels-divider" aria-hidden="true"></div>
+      <section class="panel" aria-labelledby="json-panel-label">
+        <div class="panel-header">
+          <span class="panel-label" id="json-panel-label">
+            <span class="panel-label-dot json-dot"></span> JSON
+          </span>
+          <span class="panel-row-count" id="json-row-count"></span>
+        </div>
+        <div class="panel-body">
+          <div class="file-row">
+            <div class="file-input-wrap">
+              <span class="file-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </span>
+              <input type="text" class="file-path-input" id="json-file-path" placeholder="filename.json" readonly>
+            </div>
+            <button class="btn btn-sm btn-secondary" id="json-open-btn">Open</button>
+            <button class="btn btn-sm btn-secondary" id="json-save-btn">Save</button>
+          </div>
+          <textarea class="code-textarea" id="json-textarea"
+            placeholder="Paste JSON here…&#10;&#10;[&#10;  { &quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 30 },&#10;  { &quot;name&quot;: &quot;Bob&quot;,   &quot;age&quot;: 25 }&#10;]"
+            spellcheck="false"></textarea>
+          <div class="status-msg" id="json-status" role="alert" aria-live="polite">
+            <span class="status-msg-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                id="json-status-icon"></svg>
+            </span>
+            <span id="json-status-text"></span>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" id="json-to-csv-btn">← Convert to CSV</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn btn-danger" id="clear-btn">Clear All</button>
+    </div>
+
+    <div class="hint-bar">
+      <div class="hint-item">Primeira linha = cabeçalhos das colunas</div>
+      <div class="hint-item">Valores com vírgula entre aspas: <span class="hint-badge">"São Paulo, SP"</span></div>
+      <div class="hint-item">JSON deve ser array de objetos planos</div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
